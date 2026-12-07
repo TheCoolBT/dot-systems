@@ -1,0 +1,260 @@
+:root {
+  --paper: #f6f3ee;
+  --card: #fffcf8;
+  --ink: #2e2b28;
+  --ink-soft: #4a453f;
+  --line: rgba(46, 43, 40, 0.1);
+  --r-card: 14px;
+  --r-ctl: 10px;
+  --focus: #0c7372;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Montserrat, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  background: var(--paper);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 28rem at 12% 16%, rgba(12, 115, 114, 0.26), transparent 70%),
+    radial-gradient(34rem 24rem at 90% 6%, rgba(245, 138, 34, 0.22), transparent 68%),
+    radial-gradient(38rem 28rem at 72% 96%, rgba(232, 96, 28, 0.14), transparent 70%),
+    var(--paper);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 20;
+  padding: 8px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--card);
+  color: var(--ink);
+  transform: translateY(-140%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.bar,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 16px 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 60px;
+  padding: 0 8px 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)),
+    rgba(46, 43, 40, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(1.6);
+  backdrop-filter: blur(26px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 4px 16px rgba(46, 43, 40, 0.14);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #f6f3ee;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-mark {
+  padding: 0 6px;
+}
+
+.nav-mark svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+main {
+  width: min(44rem, 100%);
+  margin: 0 auto;
+  padding: 4.5rem 16px 3rem;
+}
+
+.hero {
+  text-align: center;
+}
+
+.lockup {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+h1 {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 3.5rem;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 18px 40px -28px rgba(46, 43, 40, 0.45);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+article p {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+.btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-ctl);
+  background: var(--ink);
+  color: #f6f3ee;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #1f1c1a;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.offer {
+  margin: 2rem 0 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+footer {
+  padding: 0 16px 2.5rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding-top: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav {
+    background: rgba(46, 43, 40, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+html.glass-lite .nav {
+  background: rgba(46, 43, 40, 0.96);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav {
+    background: rgba(46, 43, 40, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

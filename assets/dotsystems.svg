@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 100" role="img" aria-label="DOT Systems">
+  <defs>
+    <linearGradient id="dsg" x1="0.12" y1="0.08" x2="0.88" y2="0.92">
+      <stop offset="0" stop-color="#0C7372"/>
+      <stop offset="0.38" stop-color="#60936C"/>
+      <stop offset="0.72" stop-color="#F58A22"/>
+      <stop offset="1" stop-color="#E8601C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="50" r="46" fill="url(#dsg)"/>
+  <text x="112" y="70" font-family="Montserrat, Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="500" fill="#2E2B28">systems</text>
+</svg>
